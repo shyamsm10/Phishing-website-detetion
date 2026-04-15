@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PhisCheck | Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- Logout Toast -->
+<div id="logoutToast" class="toast-success">
+    <div class="checkmark-circle">
+        <div class="checkmark"></div>
+    </div>
+    <span>Logged Out Successfully</span>
+</div>
+
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">PhisCheck</h2>
+        <ul>
+            <li class="active" id="dashboardNav">Dashboard</li>
+            <li id="statsNav">Statistics & Records</li>
+            <li id="profileNav">Profile</li>
+            <li id="aboutNav">About</li>
+            <li class="logout" id="logoutNav">Logout</li>
+        </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- DASHBOARD (UNCHANGED) -->
+        <section id="dashboardSection">
+            <h1 style="text-align:center;">PhisCheck Detection</h1>
+            <p class="subtitle" style="text-align:center;">
+                Analyze websites using ML-based phishing detection
+            </p>
+
+            <div class="card">
+                <h3>Scan Website</h3>
+                <input id="urlInput" type="text" placeholder="https://example.com">
+                <button onclick="analyzeURL()">Analyze</button>
+                <p id="error" class="error"></p>
+            </div>
+
+            <div id="resultCard" class="card hidden">
+                <h3>Scan Result</h3>
+                <p id="statusText"></p>
+                <p id="probabilityText"></p>
+                <canvas id="probChart" style="max-width:320px;margin:auto;"></canvas>
+            </div>
+
+            <div class="card">
+                <h3>Scan History</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Website</th>
+                            <th>Status</th>
+                            <th>Probability</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- STATS (UNCHANGED) -->
+        <section id="statsSection" style="display:none;">
+            <h1>Statistics & Records</h1>
+
+            <div class="card">
+                <h3>Model Accuracy</h3>
+                <p style="font-size:28px;color:#4fd1c5;font-weight:600;">
+                    96.19%
+                </p>
+                <p style="color:#9bb7e0;">
+                    Random Forest Classifier
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Classification Report</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                            <th>Support</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Legitimate (0)</td>
+                            <td>0.97</td>
+                            <td>0.95</td>
+                            <td>0.96</td>
+                            <td>1143</td>
+                        </tr>
+                        <tr>
+                            <td>Phishing (1)</td>
+                            <td>0.96</td>
+                            <td>0.97</td>
+                            <td>0.96</td>
+                            <td>1143</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weighted Avg</strong></td>
+                            <td>0.96</td>
+                            <td>0.96</td>
+                            <td>0.96</td>
+                            <td>2286</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Confusion Matrix</h3>
+                <div style="height:260px;">
+                    <canvas id="confusionMatrixChart" width="400" height="260"></canvas>
+
+                </div>
+            </div>
+        </section>
+<!-----PROFILE-->
+      <section id="profileSection" style="display:none;">
+    <h1>User Profile</h1>
+
+    <div class="card">
+
+        <h3>Account Information</h3>
+
+        <!-- Username -->
+        <div class="profile-field">
+            <label>Username</label>
+            <input type="text" id="profileUsername" readonly>
+        </div>
+
+        <!-- Password -->
+        <div class="profile-field">
+            <label>Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="profilePassword" readonly>
+                <span id="togglePassword" class="eye-icon">👁</span>
+            </div>
+        </div>
+
+        <!-- Change Password Button -->
+        <button id="showChangePasswordBtn" class="btn-primary">
+            Change Password
+        </button>
+
+        <!-- Hidden Change Password Form -->
+        <div id="changePasswordForm" class="change-password-form hidden">
+            <input type="password" id="newPassword" placeholder="Enter new password">
+            <input type="password" id="confirmPassword" placeholder="Confirm new password">
+            <button id="updatePasswordBtn" class="btn-primary">
+                Update Password
+            </button>
+            <p id="passwordError" class="error"></p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Toast -->
+<div id="successToast" class="toast-success">
+    <div class="checkmark-circle">
+        <div class="checkmark draw"></div>
+    </div>
+    <span>Password Changed Successfully</span>
+</div>
+
+
+      <!-- ABOUT -->
+<section id="aboutSection" style="display:none;">
+    <div class="about-wrapper">
+
+        <h1 class="about-main-title">
+            How does PhisCheck work?
+        </h1>
+
+        <p class="about-main-desc">
+            PhisCheck is a state-of-the-art phishing detection system that verifies URLs in real-time,
+            helping users avoid malware, phishing attempts, and malicious websites. It combines
+            advanced machine learning algorithms with security heuristics to deliver fast, reliable results.
+        </p>
+
+        <p class="about-how">Here’s how it works:</p>
+
+        <div class="about-cards-row">
+
+            <div class="about-card-blue">
+                <div class="about-icon">🔍</div>
+                <h3>Scan for Threats</h3>
+                <p>
+                    The system performs a deep analysis of the URL structure, domain characteristics,
+                    and embedded links to identify suspicious patterns.
+                </p>
+            </div>
+
+            <div class="about-card-blue">
+                <div class="about-icon">🧠</div>
+                <h3>Advanced Threat Evaluation</h3>
+                <p>
+                    PhisCheck evaluates multiple security signals and behavioral indicators to determine
+                    website legitimacy. It continuously learns from new threats to improve accuracy.
+                </p>
+            </div>
+
+            <div class="about-card-blue">
+                <div class="about-icon">🛡</div>
+                <h3>Instant Verdict</h3>
+                <p>
+                    Within seconds, PhisCheck provides a verdict along with probability-based confidence
+                    scores, helping users make informed decisions before interacting with a website.
+                </p>
+            </div>
+
+            <div class="about-card-blue">
+                <div class="about-icon">📊</div>
+                <h3>Insights & Metrics</h3>
+                <p>
+                    Users can view detailed analytics including confusion matrix, accuracy metrics, 
+                    and historical checks for better understanding of system performance.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+    </main>
+</div>
+
+<script src="dashboard.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const username = localStorage.getItem("username");
+    const password = localStorage.getItem("password");
+
+    if (username) {
+        document.getElementById("profileUsername").value = username;
+    }
+
+    if (password) {
+        document.getElementById("profilePassword").value = password;
+    }
+
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+        const updatedUsername = document.getElementById("profileUsername").value;
+        const updatedPassword = document.getElementById("profilePassword").value;
+
+        localStorage.setItem("username", updatedUsername);
+        localStorage.setItem("password", updatedPassword);
+
+        alert("Profile updated successfully!");
+    });
+});
+</script>
+
+</body>
+</html>

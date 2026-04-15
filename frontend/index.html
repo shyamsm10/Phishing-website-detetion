@@ -1,0 +1,83 @@
+<!--- this is index.html file-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Phishing Detection</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Background video CSS -->
+    <style>
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Video -->
+<video autoplay muted loop playsinline id="bg-video">
+    <source src="assets/bg-video.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+    <form onsubmit="loginUser(event)">
+        <div style="text-align:center;margin-bottom:38px;background:#f7fafd;border-radius:12px;padding:12px;display:flex;justify-content:center;align-items:center;">
+            <img src="assets/logo2.png" alt="PhisCheck Logo" style="height:110px;width:auto;display:inline-block;"
+                 onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block';">
+            <div id="logoFallback" style="display:none;text-align:center;">
+                <svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="55" cy="55" r="55" fill="#2a5298"/>
+                    <text x="50%" y="50%" text-anchor="middle" dy=".3em" font-size="28" fill="#fff">PC</text>
+                </svg>
+                <div style="color:#2a5298;font-weight:600;margin-top:8px;">PhisCheck</div>
+            </div>
+        </div>
+
+        <h2 style="margin-top:24px;">Login</h2>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" required>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <p class="switch">
+            Don't have an account?
+            <a href="auth.html">Register</a>
+        </p>
+    </form>
+</div>
+
+<script>
+function loginUser(event) {
+    event.preventDefault();
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>
